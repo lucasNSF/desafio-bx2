@@ -20,6 +20,7 @@ export class ReportCsvService implements OnModuleInit, OnModuleDestroy {
   private readonly csvHeader =
     'timestamp,device_id,plate,zone_identifier,area_name,transition,duration_seconds,latitude,longitude\n';
   private stream: WriteStream | null = null;
+  private isBackpressured = false;
 
   constructor(private readonly configService: ConfigService) {}
 
@@ -44,6 +45,9 @@ export class ReportCsvService implements OnModuleInit, OnModuleDestroy {
         `CSV WriteStream error at ${resolvedPath}: ${error.message}`,
         error.stack,
       );
+      this.isBackpressured = false;
+      this.stream?.destroy();
+      this.stream = null;
     });
 
     if (shouldWriteHeader) {
@@ -61,7 +65,28 @@ export class ReportCsvService implements OnModuleInit, OnModuleDestroy {
 
     const activeStream = this.stream;
     return new Promise((resolveStream) => {
+      let settled = false;
+
+      const onError = (error: Error): void => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        this.logger.error(
+          `CSV report stream failed while closing: ${error.message}`,
+          error.stack,
+        );
+        this.stream = null;
+        resolveStream();
+      };
+
+      activeStream.once('error', onError);
       activeStream.end(() => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        activeStream.off('error', onError);
         this.logger.log('CSV report stream closed');
         this.stream = null;
         resolveStream();
@@ -71,7 +96,7 @@ export class ReportCsvService implements OnModuleInit, OnModuleDestroy {
 
   @OnEvent(REPORT_CSV_APPEND_EVENT)
   handleCsvAppend(payload: ReportCsvAppendEvent): void {
-    if (!this.stream || this.stream.destroyed) {
+    if (!this.stream || this.stream.destroyed || this.stream.writableEnded) {
       this.logger.warn(
         `Skipped CSV append; stream is not open | device_id=${payload.deviceId}`,
       );
@@ -90,7 +115,17 @@ export class ReportCsvService implements OnModuleInit, OnModuleDestroy {
       payload.longitude,
     ].join(',');
 
-    this.stream.write(`${row}\n`);
+    const canContinue = this.stream.write(`${row}\n`);
+    if (!canContinue && !this.isBackpressured) {
+      this.isBackpressured = true;
+      this.logger.warn(
+        'CSV WriteStream backpressure detected; waiting for drain event',
+      );
+      this.stream.once('drain', () => {
+        this.isBackpressured = false;
+        this.logger.log('CSV WriteStream drained');
+      });
+    }
   }
 
   private async isFileMissingOrEmpty(filePath: string): Promise<boolean> {
