@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "identifier": "SHP-001",
+        "area_name": "Shopping da Bahia",
+        "stroke": "#ff0000",
+        "fill-opacity": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-38.466682, -12.987768],
+            [-38.455036, -12.987768],
+            [-38.455036, -12.978328],
+            [-38.466682, -12.978328],
+            [-38.466682, -12.987768]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "identifier": "SHP-002",
+        "area_name": "Salvador Shopping",
+        "stroke": "#ff0000",
+        "fill-opacity": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-38.460922, -12.984551],
+            [-38.449826, -12.984551],
+            [-38.449826, -12.97553],
+            [-38.460922, -12.97553],
+            [-38.460922, -12.984551]
+          ]
+        ]
+      }
+    }
+  ]
+}
