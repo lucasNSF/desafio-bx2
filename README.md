@@ -56,7 +56,10 @@ flowchart LR
    | `KAFKA_SSL_CERT_PATH` | Sim | Caminho para o certificado do cliente (`user.crt`) |
    | `KAFKA_SSL_KEY_PATH` | Sim | Caminho para a chave privada do cliente (`user.key`) |
    | `KAFKA_SSL_KEY_PASSPHRASE` | Sim | Senha (*passphrase*) da chave privada |
-   | `KAFKA_SSL_REJECT_UNAUTHORIZED` | Não | Defina como `true` para exigir validação estrita do certificado TLS (padrão: `false`) |
+   | `KAFKA_SSL_REJECT_UNAUTHORIZED` | Não | Validação estrita do certificado TLS (padrão: `true`; defina como `false` apenas para brokers com certificado autoassinado ou hostname divergente) |
+   | `KAFKA_CONNECTION_TIMEOUT_MS` | Não | Timeout de conexão TCP/TLS com o broker em milissegundos (padrão: `10000`) |
+   | `KAFKA_AUTH_TIMEOUT_MS` | Não | Timeout de autenticação com o broker em milissegundos (padrão: `10000`) |
+   | `KAFKA_REQUEST_TIMEOUT_MS` | Não | Timeout de requisições ao broker em milissegundos (padrão: `30000`) |
    | `GEOFENCE_DATA_PATH` | Não | Caminho para o GeoJSON de áreas (padrão: `./data/config_areas.geojson`) |
    | `CSV_OUTPUT_PATH` | Não | Caminho do relatório CSV de saída (padrão: `./data/movimentacoes.csv`) |
 
