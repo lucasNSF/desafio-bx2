@@ -1,3 +1,161 @@
+---
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    configDependencies: {}
+    packageManagerDependencies:
+      pnpm:
+        specifier: 12.6.0
+        version: 12.6.0
+
+packages:
+
+  '@pnpm/exe.android-arm64@12.6.0':
+    resolution: {integrity: sha512-kviIHft9h02q+7N2In7tSL9T/HRUSGwYmU74YPtsWU5ee7vgqPyC0JT6RRX6miW+NxX1CvHgQxg69qq1qTLJYQ==}
+    cpu: [arm64]
+    os: [android]
+
+  '@pnpm/exe.android-x64@12.6.0':
+    resolution: {integrity: sha512-CT8aJKLq2mtZFE71pr4E5Z2xHL8uGnRGr+NclDqsXlVF4SVcQ2QAs14mWi0C8gjT4hbmi+Q0lJRRIkMAWfjjng==}
+    cpu: [x64]
+    os: [android]
+
+  '@pnpm/exe.darwin-arm64@12.6.0':
+    resolution: {integrity: sha512-rafpVkjzugKBMxSvGQd5wK1x5eOTkD/+lcJIFHeQhvd+BJ8kDisOOvwhQDrpGd4vd2Fx+hhW0P2Ptt638OlhFg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@pnpm/exe.darwin-x64@12.6.0':
+    resolution: {integrity: sha512-72Jpuv1m24gI8zUNcaylYpBWEhBzz1VPhnDIU2GYM2eRP+KsOqVLwV78i+JrihI39zY2NNXmaN4eAKX1inpaDQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@pnpm/exe.freebsd-x64@12.6.0':
+    resolution: {integrity: sha512-LON4QgNy1w/XF4uySZIyC/5hEB0oGdelXsY9tSKqstER+2j2X2oHz67skD11RRd/HWFRtMr64shQZ4I9ZoZ0zg==}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@pnpm/exe.linux-arm64-musl@12.6.0':
+    resolution: {integrity: sha512-BdDpX+DeaMUc5x6WNcE6FkmFy36NwrBbBvwsZU737Zt3u1fTY+iKFPchjEQNCM4rT6q6xvF2oN3ZwExGsJCkxQ==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@pnpm/exe.linux-arm64@12.6.0':
+    resolution: {integrity: sha512-8h2sNoIhHDpHDYqZZCh9PXr6krqW10btb0GHVGuw710muDHlFAHMtUG2ogmaHge6zJG1xgY4Y7mwX5g/LWvrYg==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-ppc64@12.6.0':
+    resolution: {integrity: sha512-ld6xgcEhFCFrsVsJhbmdmR714PnsEspO/Ij8w0/D7OSiz2hYGu3fZd5tKRxOI5m6H6Gl0/RRFAPncTHbsgXVjQ==}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-riscv64@12.6.0':
+    resolution: {integrity: sha512-HIbImydoC3J8NFt+8MXfhTCf5rO6NjCMyinSAHac0VmV8uCHw+kbQkyAzxV84rzz9ZOzmBOnj0b1N461UIYGsw==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-s390x@12.6.0':
+    resolution: {integrity: sha512-DjSqT7+BZ/lWcDHwNMuzsRVfyxUimh+D54Xw4tSWbdVVQhtWtNMUyI93LVnwCmsoEpar2gC3SFeAgywx37svKQ==}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.linux-x64-musl@12.6.0':
+    resolution: {integrity: sha512-31lKeGPmRE6xfV6I3VjaEGVFRei14pl/zgoFDK4w+UkbJqOuNl2Ht3O1GuqNIg3Gl14qTEb4kZRAYFHXifDx9A==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@pnpm/exe.linux-x64@12.6.0':
+    resolution: {integrity: sha512-qFWBneHJAJ73W4whtbaFOL1M/7DBC6ILHXuxc7ZPtEhfPuT1zeZiGrmKHoMAfJA+mcm6xhOFljqVTUS+00Jabw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@pnpm/exe.win32-arm64@12.6.0':
+    resolution: {integrity: sha512-OhfefXEEykZlslSUhR8PPRe6MVPV3Oink/dVfIecE5velpc7j80cZYsHlaDrtRDcm3TPwQHkaRW1SJ1efX9oFg==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@pnpm/exe.win32-x64@12.6.0':
+    resolution: {integrity: sha512-L2tuyrD2+Imgxs3VK/ST/2L3xD6vDP0ktJQxM0TaGw7TbAQEMq+RMc8iK6Ew7Id579uzjJe8jSfJID2ZGsOHCA==}
+    cpu: [x64]
+    os: [win32]
+
+  pnpm@12.6.0:
+    resolution: {integrity: sha512-PvaPlRyxEawgS0paFvCy3fDaVqluBBPoHYVdnwtV75JnFHCQKOHNAMQFwsX7e56OxNxGd3yAXQNzwvL/AP0g7A==}
+    engines: {node: '>=18.*'}
+    hasBin: true
+
+snapshots:
+
+  '@pnpm/exe.android-arm64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.android-x64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.darwin-arm64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.darwin-x64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.freebsd-x64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.linux-arm64-musl@12.6.0':
+    optional: true
+
+  '@pnpm/exe.linux-arm64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.linux-ppc64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.linux-riscv64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.linux-s390x@12.6.0':
+    optional: true
+
+  '@pnpm/exe.linux-x64-musl@12.6.0':
+    optional: true
+
+  '@pnpm/exe.linux-x64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.win32-arm64@12.6.0':
+    optional: true
+
+  '@pnpm/exe.win32-x64@12.6.0':
+    optional: true
+
+  pnpm@12.6.0:
+    optionalDependencies:
+      '@pnpm/exe.android-arm64': 12.6.0
+      '@pnpm/exe.android-x64': 12.6.0
+      '@pnpm/exe.darwin-arm64': 12.6.0
+      '@pnpm/exe.darwin-x64': 12.6.0
+      '@pnpm/exe.freebsd-x64': 12.6.0
+      '@pnpm/exe.linux-arm64': 12.6.0
+      '@pnpm/exe.linux-arm64-musl': 12.6.0
+      '@pnpm/exe.linux-ppc64': 12.6.0
+      '@pnpm/exe.linux-riscv64': 12.6.0
+      '@pnpm/exe.linux-s390x': 12.6.0
+      '@pnpm/exe.linux-x64': 12.6.0
+      '@pnpm/exe.linux-x64-musl': 12.6.0
+      '@pnpm/exe.win32-arm64': 12.6.0
+      '@pnpm/exe.win32-x64': 12.6.0
+
+---
 lockfileVersion: '9.0'
 
 settings:
@@ -23,9 +181,6 @@ importers:
       '@nestjs/microservices':
         specifier: ^12.6.3
         version: 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.6.3)(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/platform-express':
-        specifier: ^12.0.1
-        version: 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@7.2.0)
       '@turf/boolean-point-in-polygon':
         specifier: ^7.5.1
         version: 7.5.1
@@ -47,7 +202,7 @@ importers:
     devDependencies:
       '@nestjs/cli':
         specifier: ^12.0.0
-        version: 12.0.15(@swc/cli@0.8.2(@swc/core@1.16.30)(chokidar@5.0.0)(supports-color@7.2.0))(@swc/core@1.16.30)(@types/node@24.19.4)(prettier@3.10.2)
+        version: 12.0.15(@swc/cli@0.8.2(@swc/core@1.16.30)(chokidar@5.0.0)(supports-color@7.2.0))(@swc/core@1.16.30)(@types/node@26.6.11)(prettier@3.10.2)
       '@nestjs/schematics':
         specifier: ^12.0.0
         version: 12.0.17(chokidar@5.0.0)(prettier@3.10.2)(typescript@6.0.3)
@@ -61,8 +216,8 @@ importers:
         specifier: ^1.16.30
         version: 1.16.30
       '@types/node':
-        specifier: ^24.0.0
-        version: 24.19.4
+        specifier: ^26.0.0
+        version: 26.6.11
       '@vitest/coverage-v8':
         specifier: ^4.1.2
         version: 4.1.12(vitest@4.1.12)
@@ -83,13 +238,13 @@ importers:
         version: 6.0.3
       unplugin-swc:
         specifier: ^2.0.0
-        version: 2.0.0(@swc/core@1.16.30)(rolldown@1.3.4)(vite@8.4.1(@types/node@24.19.4))
+        version: 2.0.0(@swc/core@1.16.30)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11))
       vite:
         specifier: ^8.0.0
-        version: 8.4.1(@types/node@24.19.4)
+        version: 8.4.1(@types/node@26.6.11)
       vitest:
         specifier: ^4.1.2
-        version: 4.1.12(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@24.19.4))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11))
       vitest-mock-extended:
         specifier: ^6.0.1
         version: 6.0.1(typescript@6.0.3)(vitest@4.1.12)
@@ -986,8 +1141,8 @@ packages:
   '@types/http-cache-semantics@4.2.0':
     resolution: {integrity: sha512-L3LgimLHXtGkWikKnsPg0/VFx9OGZaC+eN1u4r+OB1XRqH3meBIAVC2zr1WdMH+RHmnRkqliQAOHNJ/E0j/e0Q==}
 
-  '@types/node@24.19.4':
-    resolution: {integrity: sha512-s04odlR3ksJrLu7QLi+pddkWLD0RmSbcP9KuWn2/ozQKAp/YgwBC/6x9kJj8yAzZnGPfxePm7zm7nysVPCRagw==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@vitest/coverage-v8@4.1.12':
     resolution: {integrity: sha512-6S7/iVknKglLAxMFxQGNppBI0iqJS2NgM6FBxavitj7KaDq/vywOWGf6dGu7F2L1Qy0G6S3uTp7aGshHrzK8JA==}
@@ -2219,8 +2374,8 @@ packages:
   unbzip2-stream@1.4.3:
     resolution: {integrity: sha512-mlExGW4w71ebDJviH16lQLtZS32VKqsSfk80GCfUlwT/4/hNRFsoscrF/c++9xinkMzECL1uL9DDwXqFWkruPg==}
 
-  undici-types@7.24.6:
-    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   unicode-emoji-modifier-base@1.0.0:
     resolution: {integrity: sha512-yLSH4py7oFH3oG/9K+XWrz1pSi3dfUrWEnInbxMfArOfc1+33BlGPQtLsOYwvdMy11AwUBetYuaRxSPqgkq+8g==}
@@ -2413,11 +2568,11 @@ snapshots:
     optionalDependencies:
       chokidar: 5.0.0
 
-  '@angular-devkit/schematics-cli@22.2.7(@types/node@24.19.4)(chokidar@5.0.0)':
+  '@angular-devkit/schematics-cli@22.2.7(@types/node@26.6.11)(chokidar@5.0.0)':
     dependencies:
       '@angular-devkit/core': 22.2.7(chokidar@5.0.0)
       '@angular-devkit/schematics': 22.2.7(chokidar@5.0.0)
-      '@inquirer/prompts': 8.7.2(@types/node@24.19.4)
+      '@inquirer/prompts': 8.7.2(@types/node@26.6.11)
     transitivePeerDependencies:
       - '@types/node'
       - chokidar
@@ -2454,138 +2609,138 @@ snapshots:
 
   '@inquirer/ansi@2.1.2': {}
 
-  '@inquirer/checkbox@5.3.2(@types/node@24.19.4)':
+  '@inquirer/checkbox@5.3.2(@types/node@26.6.11)':
     dependencies:
       '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
-  '@inquirer/confirm@6.4.2(@types/node@24.19.4)':
+  '@inquirer/confirm@6.4.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
-  '@inquirer/core@12.1.2(@types/node@24.19.4)':
+  '@inquirer/core@12.1.2(@types/node@26.6.11)':
     dependencies:
       '@inquirer/ansi': 2.1.2
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.4
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
-  '@inquirer/editor@5.5.1(@types/node@24.19.4)':
+  '@inquirer/editor@5.5.1(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/external-editor': 3.1.2(@types/node@24.19.4)
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/external-editor': 3.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
-  '@inquirer/expand@5.2.2(@types/node@24.19.4)':
+  '@inquirer/expand@5.2.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
-  '@inquirer/external-editor@3.1.2(@types/node@24.19.4)':
+  '@inquirer/external-editor@3.1.2(@types/node@26.6.11)':
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
   '@inquirer/figures@2.1.1': {}
 
-  '@inquirer/input@5.2.2(@types/node@24.19.4)':
+  '@inquirer/input@5.2.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
-  '@inquirer/number@4.3.2(@types/node@24.19.4)':
+  '@inquirer/number@4.3.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
-  '@inquirer/password@5.3.2(@types/node@24.19.4)':
-    dependencies:
-      '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
-    optionalDependencies:
-      '@types/node': 24.19.4
-
-  '@inquirer/prompts@8.7.2(@types/node@24.19.4)':
-    dependencies:
-      '@inquirer/checkbox': 5.3.2(@types/node@24.19.4)
-      '@inquirer/confirm': 6.4.2(@types/node@24.19.4)
-      '@inquirer/editor': 5.5.1(@types/node@24.19.4)
-      '@inquirer/expand': 5.2.2(@types/node@24.19.4)
-      '@inquirer/input': 5.2.2(@types/node@24.19.4)
-      '@inquirer/number': 4.3.2(@types/node@24.19.4)
-      '@inquirer/password': 5.3.2(@types/node@24.19.4)
-      '@inquirer/rawlist': 5.4.2(@types/node@24.19.4)
-      '@inquirer/search': 4.4.2(@types/node@24.19.4)
-      '@inquirer/select': 5.3.2(@types/node@24.19.4)
-    optionalDependencies:
-      '@types/node': 24.19.4
-
-  '@inquirer/prompts@8.7.5(@types/node@24.19.4)':
-    dependencies:
-      '@inquirer/checkbox': 5.3.2(@types/node@24.19.4)
-      '@inquirer/confirm': 6.4.2(@types/node@24.19.4)
-      '@inquirer/editor': 5.5.1(@types/node@24.19.4)
-      '@inquirer/expand': 5.2.2(@types/node@24.19.4)
-      '@inquirer/input': 5.2.2(@types/node@24.19.4)
-      '@inquirer/number': 4.3.2(@types/node@24.19.4)
-      '@inquirer/password': 5.3.2(@types/node@24.19.4)
-      '@inquirer/rawlist': 5.4.2(@types/node@24.19.4)
-      '@inquirer/search': 4.4.2(@types/node@24.19.4)
-      '@inquirer/select': 5.3.2(@types/node@24.19.4)
-    optionalDependencies:
-      '@types/node': 24.19.4
-
-  '@inquirer/rawlist@5.4.2(@types/node@24.19.4)':
-    dependencies:
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
-    optionalDependencies:
-      '@types/node': 24.19.4
-
-  '@inquirer/search@4.4.2(@types/node@24.19.4)':
-    dependencies:
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
-    optionalDependencies:
-      '@types/node': 24.19.4
-
-  '@inquirer/select@5.3.2(@types/node@24.19.4)':
+  '@inquirer/password@5.3.2(@types/node@26.6.11)':
     dependencies:
       '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@24.19.4)
-      '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@24.19.4)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
 
-  '@inquirer/type@4.3.2(@types/node@24.19.4)':
+  '@inquirer/prompts@8.7.2(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/checkbox': 5.3.2(@types/node@26.6.11)
+      '@inquirer/confirm': 6.4.2(@types/node@26.6.11)
+      '@inquirer/editor': 5.5.1(@types/node@26.6.11)
+      '@inquirer/expand': 5.2.2(@types/node@26.6.11)
+      '@inquirer/input': 5.2.2(@types/node@26.6.11)
+      '@inquirer/number': 4.3.2(@types/node@26.6.11)
+      '@inquirer/password': 5.3.2(@types/node@26.6.11)
+      '@inquirer/rawlist': 5.4.2(@types/node@26.6.11)
+      '@inquirer/search': 4.4.2(@types/node@26.6.11)
+      '@inquirer/select': 5.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
+
+  '@inquirer/prompts@8.7.5(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/checkbox': 5.3.2(@types/node@26.6.11)
+      '@inquirer/confirm': 6.4.2(@types/node@26.6.11)
+      '@inquirer/editor': 5.5.1(@types/node@26.6.11)
+      '@inquirer/expand': 5.2.2(@types/node@26.6.11)
+      '@inquirer/input': 5.2.2(@types/node@26.6.11)
+      '@inquirer/number': 4.3.2(@types/node@26.6.11)
+      '@inquirer/password': 5.3.2(@types/node@26.6.11)
+      '@inquirer/rawlist': 5.4.2(@types/node@26.6.11)
+      '@inquirer/search': 4.4.2(@types/node@26.6.11)
+      '@inquirer/select': 5.3.2(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
+
+  '@inquirer/rawlist@5.4.2(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
+
+  '@inquirer/search@4.4.2(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/figures': 2.1.1
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
+
+  '@inquirer/select@5.3.2(@types/node@26.6.11)':
+    dependencies:
+      '@inquirer/ansi': 2.1.2
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/figures': 2.1.1
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
+    optionalDependencies:
+      '@types/node': 26.6.11
+
+  '@inquirer/type@4.3.2(@types/node@26.6.11)':
+    optionalDependencies:
+      '@types/node': 26.6.11
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
@@ -2684,12 +2839,12 @@ snapshots:
       '@napi-rs/nice-win32-x64-msvc': 1.1.1
     optional: true
 
-  '@nestjs/cli@12.0.15(@swc/cli@0.8.2(@swc/core@1.16.30)(chokidar@5.0.0)(supports-color@7.2.0))(@swc/core@1.16.30)(@types/node@24.19.4)(prettier@3.10.2)':
+  '@nestjs/cli@12.0.15(@swc/cli@0.8.2(@swc/core@1.16.30)(chokidar@5.0.0)(supports-color@7.2.0))(@swc/core@1.16.30)(@types/node@26.6.11)(prettier@3.10.2)':
     dependencies:
       '@angular-devkit/core': 22.2.7(chokidar@5.0.0)
       '@angular-devkit/schematics': 22.2.7(chokidar@5.0.0)
-      '@angular-devkit/schematics-cli': 22.2.7(@types/node@24.19.4)(chokidar@5.0.0)
-      '@inquirer/prompts': 8.7.5(@types/node@24.19.4)
+      '@angular-devkit/schematics-cli': 22.2.7(@types/node@26.6.11)(chokidar@5.0.0)
+      '@inquirer/prompts': 8.7.5(@types/node@26.6.11)
       '@nestjs/schematics': 12.0.17(chokidar@5.0.0)(prettier@3.10.2)(typescript@6.0.3)
       ansis: 4.5.0
       chokidar: 5.0.0
@@ -2773,6 +2928,7 @@ snapshots:
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   '@nestjs/schematics@12.0.17(chokidar@5.0.0)(prettier@3.10.2)(typescript@6.0.3)':
     dependencies:
@@ -3068,9 +3224,9 @@ snapshots:
 
   '@types/http-cache-semantics@4.2.0': {}
 
-  '@types/node@24.19.4':
+  '@types/node@26.6.11':
     dependencies:
-      undici-types: 7.24.6
+      undici-types: 8.9.0
 
   '@vitest/coverage-v8@4.1.12(vitest@4.1.12)':
     dependencies:
@@ -3084,7 +3240,7 @@ snapshots:
       obug: 2.2.1
       std-env: 4.3.0
       tinyrainbow: 3.2.1
-      vitest: 4.1.12(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@24.19.4))
+      vitest: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11))
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -3095,13 +3251,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.1
 
-  '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@24.19.4))':
+  '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@26.6.11))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.4.1(@types/node@24.19.4)
+      vite: 8.4.1(@types/node@26.6.11)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -3224,6 +3380,7 @@ snapshots:
     dependencies:
       mime-types: 3.0.2
       negotiator: 1.1.0
+    optional: true
 
   ajv-formats@3.0.1(ajv@8.20.0):
     optionalDependencies:
@@ -3242,7 +3399,8 @@ snapshots:
 
   ansis@4.5.0: {}
 
-  append-field@1.0.0: {}
+  append-field@1.0.0:
+    optional: true
 
   array-timsort@1.0.3: {}
 
@@ -3288,6 +3446,7 @@ snapshots:
       type-is: 2.1.0
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   brace-expansion@2.1.8:
     dependencies:
@@ -3307,10 +3466,12 @@ snapshots:
   busboy@1.6.0:
     dependencies:
       streamsearch: 1.1.0
+    optional: true
 
   byte-counter@0.1.0: {}
 
-  bytes@3.1.2: {}
+  bytes@3.1.2:
+    optional: true
 
   cacheable-lookup@7.0.0: {}
 
@@ -3328,11 +3489,13 @@ snapshots:
     dependencies:
       es-errors: 1.3.0
       function-bind: 1.1.2
+    optional: true
 
   call-bound@1.0.4:
     dependencies:
       call-bind-apply-helpers: 1.0.2
       get-intrinsic: 1.3.0
+    optional: true
 
   chai@6.3.0: {}
 
@@ -3373,20 +3536,24 @@ snapshots:
 
   content-disposition@2.0.1: {}
 
-  content-type@2.1.0: {}
+  content-type@2.1.0:
+    optional: true
 
   convert-hrtime@5.0.0: {}
 
   convert-source-map@2.0.0: {}
 
-  cookie-signature@1.2.2: {}
+  cookie-signature@1.2.2:
+    optional: true
 
-  cookie@0.7.2: {}
+  cookie@0.7.2:
+    optional: true
 
   cors@2.8.6:
     dependencies:
       object-assign: 4.1.1
       vary: 1.1.2
+    optional: true
 
   cross-spawn@7.1.2:
     dependencies:
@@ -3404,7 +3571,8 @@ snapshots:
     dependencies:
       mimic-response: 4.0.0
 
-  depd@2.0.0: {}
+  depd@2.0.0:
+    optional: true
 
   detect-libc@2.1.2: {}
 
@@ -3421,28 +3589,35 @@ snapshots:
       call-bind-apply-helpers: 1.0.2
       es-errors: 1.3.0
       gopd: 1.2.0
+    optional: true
 
-  ee-first@1.1.1: {}
+  ee-first@1.1.1:
+    optional: true
 
   emoji-regex@8.0.0: {}
 
   emojilib@2.4.0: {}
 
-  encodeurl@2.0.3: {}
+  encodeurl@2.0.3:
+    optional: true
 
-  es-define-property@1.0.1: {}
+  es-define-property@1.0.1:
+    optional: true
 
-  es-errors@1.3.0: {}
+  es-errors@1.3.0:
+    optional: true
 
   es-module-lexer@2.3.2: {}
 
   es-object-atoms@1.1.2:
     dependencies:
       es-errors: 1.3.0
+    optional: true
 
   es-toolkit@1.53.1: {}
 
-  escape-html@1.0.3: {}
+  escape-html@1.0.3:
+    optional: true
 
   esprima@4.0.1: {}
 
@@ -3452,7 +3627,8 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.11
 
-  etag@1.8.1: {}
+  etag@1.8.1:
+    optional: true
 
   eventemitter2@6.4.9: {}
 
@@ -3508,6 +3684,7 @@ snapshots:
       vary: 1.1.2
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   ext-list@2.2.2:
     dependencies:
@@ -3574,6 +3751,7 @@ snapshots:
       statuses: 2.0.2
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   find-versions@6.0.0:
     dependencies:
@@ -3582,14 +3760,17 @@ snapshots:
 
   form-data-encoder@4.1.0: {}
 
-  forwarded@0.2.0: {}
+  forwarded@0.2.0:
+    optional: true
 
-  fresh@2.0.0: {}
+  fresh@2.0.0:
+    optional: true
 
   fsevents@2.3.3:
     optional: true
 
-  function-bind@1.1.2: {}
+  function-bind@1.1.2:
+    optional: true
 
   function-timeout@1.0.2: {}
 
@@ -3607,11 +3788,13 @@ snapshots:
       has-symbols: 1.1.0
       hasown: 2.0.4
       math-intrinsics: 1.1.0
+    optional: true
 
   get-proto@1.0.1:
     dependencies:
       dunder-proto: 1.0.1
       es-object-atoms: 1.1.2
+    optional: true
 
   get-stream@8.0.1: {}
 
@@ -3620,7 +3803,8 @@ snapshots:
       '@sec-ant/readable-stream': 0.4.1
       is-stream: 4.0.1
 
-  gopd@1.2.0: {}
+  gopd@1.2.0:
+    optional: true
 
   got@14.6.6:
     dependencies:
@@ -3641,11 +3825,13 @@ snapshots:
 
   has-flag@4.0.0: {}
 
-  has-symbols@1.1.0: {}
+  has-symbols@1.1.0:
+    optional: true
 
   hasown@2.0.4:
     dependencies:
       function-bind: 1.1.2
+    optional: true
 
   html-escaper@2.0.2: {}
 
@@ -3658,6 +3844,7 @@ snapshots:
       setprototypeof: 1.2.0
       statuses: 2.0.2
       toidentifier: 1.0.1
+    optional: true
 
   http2-wrapper@2.2.4:
     dependencies:
@@ -3672,13 +3859,15 @@ snapshots:
 
   ieee754@1.2.1: {}
 
-  inherits@2.0.4: {}
+  inherits@2.0.4:
+    optional: true
 
   inspect-with-kind@1.0.5:
     dependencies:
       kind-of: 6.0.3
 
-  ipaddr.js@1.9.1: {}
+  ipaddr.js@1.9.1:
+    optional: true
 
   is-fullwidth-code-point@3.0.0: {}
 
@@ -3686,7 +3875,8 @@ snapshots:
 
   is-plain-obj@1.1.0: {}
 
-  is-promise@4.0.0: {}
+  is-promise@4.0.0:
+    optional: true
 
   is-stream@3.0.0: {}
 
@@ -3813,27 +4003,34 @@ snapshots:
     dependencies:
       semver: 7.8.6
 
-  math-intrinsics@1.1.0: {}
+  math-intrinsics@1.1.0:
+    optional: true
 
-  media-typer@0.3.0: {}
+  media-typer@0.3.0:
+    optional: true
 
-  media-typer@1.1.1: {}
+  media-typer@1.1.1:
+    optional: true
 
-  merge-descriptors@2.0.0: {}
+  merge-descriptors@2.0.0:
+    optional: true
 
   merge-stream@2.0.0: {}
 
-  mime-db@1.52.0: {}
+  mime-db@1.52.0:
+    optional: true
 
   mime-db@1.54.0: {}
 
   mime-types@2.1.35:
     dependencies:
       mime-db: 1.52.0
+    optional: true
 
   mime-types@3.0.2:
     dependencies:
       mime-db: 1.54.0
+    optional: true
 
   mimic-fn@4.0.0: {}
 
@@ -3859,6 +4056,7 @@ snapshots:
       append-field: 1.0.0
       busboy: 1.6.0
       type-is: 1.6.18
+    optional: true
 
   mute-stream@3.0.0: {}
 
@@ -3870,6 +4068,7 @@ snapshots:
   negotiator@1.1.0:
     dependencies:
       content-type: 2.1.0
+    optional: true
 
   node-emoji@2.2.0:
     dependencies:
@@ -3884,19 +4083,23 @@ snapshots:
     dependencies:
       path-key: 4.0.0
 
-  object-assign@4.1.1: {}
+  object-assign@4.1.1:
+    optional: true
 
-  object-inspect@1.14.0: {}
+  object-inspect@1.14.0:
+    optional: true
 
   obug@2.2.1: {}
 
   on-finished@2.4.2:
     dependencies:
       ee-first: 1.1.1
+    optional: true
 
   once@1.4.0:
     dependencies:
       wrappy: 1.0.2
+    optional: true
 
   onetime@6.0.0:
     dependencies:
@@ -3957,7 +4160,8 @@ snapshots:
 
   p-timeout@6.1.4: {}
 
-  parseurl@1.3.3: {}
+  parseurl@1.3.3:
+    optional: true
 
   path-key@3.1.1: {}
 
@@ -3995,15 +4199,18 @@ snapshots:
     dependencies:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
+    optional: true
 
   qs@6.17.1:
     dependencies:
       es-define-property: 1.0.1
       side-channel: 1.1.1
+    optional: true
 
   quick-lru@5.1.1: {}
 
-  range-parser@1.3.0: {}
+  range-parser@1.3.0:
+    optional: true
 
   raw-body@3.0.2:
     dependencies:
@@ -4011,6 +4218,7 @@ snapshots:
       http-errors: 2.0.1
       iconv-lite: 0.7.3
       unpipe: 1.0.0
+    optional: true
 
   readdirp@5.1.1: {}
 
@@ -4062,6 +4270,7 @@ snapshots:
       path-to-regexp: 8.4.2
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   rxjs@7.8.2:
     dependencies:
@@ -4096,6 +4305,7 @@ snapshots:
       statuses: 2.0.2
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   serve-static@2.2.1(supports-color@7.2.0):
     dependencies:
@@ -4105,8 +4315,10 @@ snapshots:
       send: 1.2.1(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
-  setprototypeof@1.2.0: {}
+  setprototypeof@1.2.0:
+    optional: true
 
   shebang-command@2.0.0:
     dependencies:
@@ -4118,6 +4330,7 @@ snapshots:
     dependencies:
       es-errors: 1.3.0
       object-inspect: 1.14.0
+    optional: true
 
   side-channel-map@1.0.1:
     dependencies:
@@ -4125,6 +4338,7 @@ snapshots:
       es-errors: 1.3.0
       get-intrinsic: 1.3.0
       object-inspect: 1.14.0
+    optional: true
 
   side-channel-weakmap@1.0.2:
     dependencies:
@@ -4133,6 +4347,7 @@ snapshots:
       get-intrinsic: 1.3.0
       object-inspect: 1.14.0
       side-channel-map: 1.0.1
+    optional: true
 
   side-channel@1.1.1:
     dependencies:
@@ -4141,6 +4356,7 @@ snapshots:
       side-channel-list: 1.0.1
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
+    optional: true
 
   siginfo@2.0.0: {}
 
@@ -4175,13 +4391,15 @@ snapshots:
 
   stackback@0.0.2: {}
 
-  statuses@2.0.2: {}
+  statuses@2.0.2:
+    optional: true
 
   std-env@4.3.0: {}
 
   stdin-discarder@0.3.2: {}
 
-  streamsearch@1.1.0: {}
+  streamsearch@1.1.0:
+    optional: true
 
   streamx@2.28.1:
     dependencies:
@@ -4268,7 +4486,8 @@ snapshots:
 
   tinyrainbow@3.2.1: {}
 
-  toidentifier@1.0.1: {}
+  toidentifier@1.0.1:
+    optional: true
 
   token-types@6.2.0:
     dependencies:
@@ -4294,12 +4513,14 @@ snapshots:
     dependencies:
       media-typer: 0.3.0
       mime-types: 2.1.35
+    optional: true
 
   type-is@2.1.0:
     dependencies:
       content-type: 2.1.0
       media-typer: 1.1.1
       mime-types: 3.0.2
+    optional: true
 
   typescript@6.0.3: {}
 
@@ -4314,18 +4535,19 @@ snapshots:
       buffer: 5.7.1
       through: 2.3.8
 
-  undici-types@7.24.6: {}
+  undici-types@8.9.0: {}
 
   unicode-emoji-modifier-base@1.0.0: {}
 
-  unpipe@1.0.0: {}
+  unpipe@1.0.0:
+    optional: true
 
-  unplugin-swc@2.0.0(@swc/core@1.16.30)(rolldown@1.3.4)(vite@8.4.1(@types/node@24.19.4)):
+  unplugin-swc@2.0.0(@swc/core@1.16.30)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)):
     dependencies:
       '@rollup/pluginutils': 5.6.0
       '@swc/core': 1.16.30
       load-tsconfig: 0.2.5
-      unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@24.19.4))
+      unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -4338,7 +4560,7 @@ snapshots:
       - vite
       - webpack
 
-  unplugin@3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@24.19.4)):
+  unplugin@3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.1
@@ -4346,11 +4568,12 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       rolldown: 1.3.4
-      vite: 8.4.1(@types/node@24.19.4)
+      vite: 8.4.1(@types/node@26.6.11)
 
-  vary@1.1.2: {}
+  vary@1.1.2:
+    optional: true
 
-  vite@8.4.1(@types/node@24.19.4):
+  vite@8.4.1(@types/node@26.6.11):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -4358,7 +4581,7 @@ snapshots:
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
 
@@ -4366,12 +4589,12 @@ snapshots:
     dependencies:
       ts-essentials: 10.2.1(typescript@6.0.3)
       typescript: 6.0.3
-      vitest: 4.1.12(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@24.19.4))
+      vitest: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11))
 
-  vitest@4.1.12(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@24.19.4)):
+  vitest@4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@24.19.4))
+      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@26.6.11))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -4388,10 +4611,10 @@ snapshots:
       tinyexec: 1.5.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.1
-      vite: 8.4.1(@types/node@24.19.4)
+      vite: 8.4.1(@types/node@26.6.11)
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@types/node': 24.19.4
+      '@types/node': 26.6.11
       '@vitest/coverage-v8': 4.1.12(vitest@4.1.12)
     transitivePeerDependencies:
       - msw
@@ -4409,7 +4632,8 @@ snapshots:
       siginfo: 2.0.0
       stackback: 0.0.2
 
-  wrappy@1.0.2: {}
+  wrappy@1.0.2:
+    optional: true
 
   write-file-atomic@7.0.1:
     dependencies:
