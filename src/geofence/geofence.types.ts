@@ -40,6 +40,7 @@ export enum GeofenceTransitionType {
 export type DeviceGeofenceState = {
   isInside: boolean;
   lastTransitionAt: number;
+  lastEventAt: number;
 };
 
 export type GeofenceTransitionEvent = {

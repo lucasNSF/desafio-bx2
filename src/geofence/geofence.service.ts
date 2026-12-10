@@ -58,18 +58,23 @@ export class GeofenceService implements OnModuleInit {
       this.deviceStates.set(stateKey, {
         isInside,
         lastTransitionAt: eventTime,
+        lastEventAt: eventTime,
       });
       return;
     }
 
-    if (eventTime < previousState.lastTransitionAt) {
+    if (eventTime < previousState.lastEventAt) {
       this.logger.warn(
-        `Ignoring out-of-order telemetry for device_id=${data.device_id} zone=${zone.identifier} (eventTime=${eventTime} < lastTransitionAt=${previousState.lastTransitionAt})`,
+        `Ignoring out-of-order telemetry for device_id=${data.device_id} zone=${zone.identifier} (eventTime=${eventTime} < lastEventAt=${previousState.lastEventAt})`,
       );
       return;
     }
 
     if (previousState.isInside === isInside) {
+      this.deviceStates.set(stateKey, {
+        ...previousState,
+        lastEventAt: eventTime,
+      });
       return;
     }
 
@@ -83,6 +88,7 @@ export class GeofenceService implements OnModuleInit {
     this.deviceStates.set(stateKey, {
       isInside,
       lastTransitionAt: eventTime,
+      lastEventAt: eventTime,
     });
 
     this.emitTransition(
@@ -188,11 +194,24 @@ export class GeofenceService implements OnModuleInit {
         continue;
       }
 
+      if (this.zones.has(identifier)) {
+        this.logger.warn(
+          `Duplicate geofence identifier="${identifier}" found in ${resolvedPath}; overwriting previous definition`,
+        );
+      }
+
       this.zones.set(identifier, {
         identifier,
         areaName,
         feature,
       });
+    }
+
+    if (this.zones.size === 0) {
+      throw new InvalidGeofenceDataError(
+        resolvedPath,
+        'no valid geofence zones were loaded',
+      );
     }
 
     this.logger.log(
@@ -217,18 +236,31 @@ export class GeofenceService implements OnModuleInit {
   private hasValidCoordinates(
     geometry: GeofenceZone['feature']['geometry'],
   ): boolean {
-    const isValidRing = (ring: unknown): boolean =>
-      Array.isArray(ring) &&
-      ring.length >= 4 &&
-      ring.every(
-        (coord) =>
-          Array.isArray(coord) &&
-          coord.length >= 2 &&
-          typeof coord[0] === 'number' &&
-          Number.isFinite(coord[0]) &&
-          typeof coord[1] === 'number' &&
-          Number.isFinite(coord[1]),
-      );
+    const isValidCoordinate = (coord: unknown): coord is number[] =>
+      Array.isArray(coord) &&
+      coord.length >= 2 &&
+      typeof coord[0] === 'number' &&
+      Number.isFinite(coord[0]) &&
+      coord[0] >= -180 &&
+      coord[0] <= 180 &&
+      typeof coord[1] === 'number' &&
+      Number.isFinite(coord[1]) &&
+      coord[1] >= -90 &&
+      coord[1] <= 90;
+
+    const isValidRing = (ring: unknown): boolean => {
+      if (!Array.isArray(ring) || ring.length < 4) {
+        return false;
+      }
+
+      if (!ring.every(isValidCoordinate)) {
+        return false;
+      }
+
+      const first = ring[0];
+      const last = ring[ring.length - 1];
+      return first[0] === last[0] && first[1] === last[1];
+    };
 
     if (geometry.type === 'Polygon') {
       return (
