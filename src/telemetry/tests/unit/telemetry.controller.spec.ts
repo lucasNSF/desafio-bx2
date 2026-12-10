@@ -37,13 +37,40 @@ describe(TelemetryController.name, () => {
 
   it('passes undefined eventTimestampMs when Kafka message timestamp is missing or invalid', () => {
     const payload = buildTelemetry();
-    const context = {
-      getMessage: vi.fn().mockReturnValue({ timestamp: 'not-a-number' }),
-    } as unknown as KafkaContext;
+    const invalidTimestamps = [
+      'not-a-number',
+      '123abc',
+      '',
+      '   ',
+      '-100',
+      undefined,
+    ];
 
-    controller.handleLocationUpdates(payload, context);
+    for (const timestamp of invalidTimestamps) {
+      const context = {
+        getMessage: vi.fn().mockReturnValue({ timestamp }),
+      } as unknown as KafkaContext;
 
-    expect(telemetryService.processLocation).toHaveBeenCalledWith(
+      controller.handleLocationUpdates(payload, context);
+
+      expect(telemetryService.processLocation).toHaveBeenLastCalledWith(
+        payload,
+        undefined,
+      );
+    }
+  });
+
+  it('passes undefined eventTimestampMs when context is not a valid KafkaContext', () => {
+    const payload = buildTelemetry();
+
+    controller.handleLocationUpdates(payload, null);
+    expect(telemetryService.processLocation).toHaveBeenLastCalledWith(
+      payload,
+      undefined,
+    );
+
+    controller.handleLocationUpdates(payload, {});
+    expect(telemetryService.processLocation).toHaveBeenLastCalledWith(
       payload,
       undefined,
     );

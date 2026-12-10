@@ -149,6 +149,25 @@ describe(GeofenceService.name, () => {
                 ],
               },
             },
+            {
+              type: 'Feature',
+              properties: {
+                identifier: 'VALID-1',
+                area_name: 'Valid Fallback Zone',
+              },
+              geometry: {
+                type: 'Polygon',
+                coordinates: [
+                  [
+                    [-38.46, -12.98],
+                    [-38.45, -12.98],
+                    [-38.45, -12.97],
+                    [-38.46, -12.97],
+                    [-38.46, -12.98],
+                  ],
+                ],
+              },
+            },
           ],
         }),
       );
@@ -157,6 +176,118 @@ describe(GeofenceService.name, () => {
       service.evaluateLocation(buildTelemetry({ identifier: 'PT-1' }));
 
       expect(eventEmitter.emit).not.toHaveBeenCalled();
+    });
+
+    it('throws InvalidGeofenceDataError when no valid geofence zones are loaded', async () => {
+      vi.mocked(readFile).mockResolvedValueOnce(
+        JSON.stringify({
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              properties: { identifier: 'UNCLOSED', area_name: 'Unclosed' },
+              geometry: {
+                type: 'Polygon',
+                coordinates: [
+                  [
+                    [-38.46, -12.98],
+                    [-38.45, -12.98],
+                    [-38.45, -12.97],
+                    [-38.46, -12.97],
+                  ],
+                ],
+              },
+            },
+            {
+              type: 'Feature',
+              properties: {
+                identifier: 'OUT-OF-BOUNDS',
+                area_name: 'Invalid WGS84',
+              },
+              geometry: {
+                type: 'Polygon',
+                coordinates: [
+                  [
+                    [-190, -12.98],
+                    [-38.45, -12.98],
+                    [-38.45, -12.97],
+                    [-190, -12.98],
+                  ],
+                ],
+              },
+            },
+          ],
+        }),
+      );
+
+      await expect(service.onModuleInit()).rejects.toThrow(
+        InvalidGeofenceDataError,
+      );
+    });
+
+    it('overwrites duplicate zone identifiers with a warning', async () => {
+      vi.mocked(readFile).mockResolvedValueOnce(
+        JSON.stringify({
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              properties: {
+                identifier: 'SHP-DUP',
+                area_name: 'First Name',
+              },
+              geometry: {
+                type: 'Polygon',
+                coordinates: [
+                  [
+                    [-38.466682, -12.987768],
+                    [-38.455036, -12.987768],
+                    [-38.455036, -12.978328],
+                    [-38.466682, -12.978328],
+                    [-38.466682, -12.987768],
+                  ],
+                ],
+              },
+            },
+            {
+              type: 'Feature',
+              properties: {
+                identifier: 'SHP-DUP',
+                area_name: 'Second Name',
+              },
+              geometry: {
+                type: 'Polygon',
+                coordinates: [
+                  [
+                    [-38.466682, -12.987768],
+                    [-38.455036, -12.987768],
+                    [-38.455036, -12.978328],
+                    [-38.466682, -12.978328],
+                    [-38.466682, -12.987768],
+                  ],
+                ],
+              },
+            },
+          ],
+        }),
+      );
+
+      await service.onModuleInit();
+
+      service.evaluateLocation(
+        buildTelemetry({ identifier: 'SHP-DUP', ...OUTSIDE_SHP_001 }),
+      );
+      vi.advanceTimersByTime(1000);
+      service.evaluateLocation(
+        buildTelemetry({ identifier: 'SHP-DUP', ...INSIDE_SHP_001 }),
+      );
+
+      expect(eventEmitter.emit).toHaveBeenCalledTimes(1);
+      const [, payload] = eventEmitter.emit.mock.calls[0] as [
+        string,
+        ReportCsvAppendEvent,
+      ];
+      expect(payload.areaName).toBe('Second Name');
     });
   });
 
@@ -403,7 +534,7 @@ describe(GeofenceService.name, () => {
       expect(payload.timestamp).toBe('2026-12-10T01:05:30.000Z');
     });
 
-    it('ignores out-of-order telemetry with eventTimestampMs earlier than lastTransitionAt', () => {
+    it('ignores out-of-order telemetry with eventTimestampMs earlier than lastEventAt', () => {
       const t1 = Date.parse('2026-12-10T01:05:00.000Z');
       const t0 = Date.parse('2026-12-10T01:00:00.000Z');
 
@@ -411,6 +542,29 @@ describe(GeofenceService.name, () => {
       service.evaluateLocation(buildTelemetry(INSIDE_SHP_001), t0);
 
       expect(eventEmitter.emit).not.toHaveBeenCalled();
+    });
+
+    it('ignores out-of-order telemetry arriving between lastTransitionAt and lastEventAt', () => {
+      const t0 = Date.parse('2026-12-10T10:00:00.000Z');
+      const t1 = Date.parse('2026-12-10T10:05:00.000Z');
+      const tLate = Date.parse('2026-12-10T10:02:00.000Z');
+      const t2 = Date.parse('2026-12-10T10:08:00.000Z');
+
+      service.evaluateLocation(buildTelemetry(INSIDE_SHP_001), t0);
+      service.evaluateLocation(buildTelemetry(INSIDE_SHP_001), t1);
+      service.evaluateLocation(buildTelemetry(OUTSIDE_SHP_001), tLate);
+
+      expect(eventEmitter.emit).not.toHaveBeenCalled();
+
+      service.evaluateLocation(buildTelemetry(OUTSIDE_SHP_001), t2);
+
+      expect(eventEmitter.emit).toHaveBeenCalledTimes(1);
+      const [, payload] = eventEmitter.emit.mock.calls[0] as [
+        string,
+        ReportCsvAppendEvent,
+      ];
+      expect(payload.transition).toBe(GeofenceTransitionType.EXIT);
+      expect(payload.durationSeconds).toBe(480);
     });
 
     it('isolates device state per (device_id, zoneIdentifier) pair', () => {

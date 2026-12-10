@@ -28,6 +28,7 @@ describe('ReportCsvService', () => {
     vi.mocked(configService.get).mockReturnValue('./data/movimentacoes.csv');
 
     mockStream = mock<WriteStream>({ destroyed: false, writableEnded: false });
+    vi.mocked(mockStream.write).mockReturnValue(true);
     vi.mocked(mockStream.end).mockImplementation((cb?: () => void) => {
       cb?.();
       return mockStream;
@@ -123,6 +124,94 @@ describe('ReportCsvService', () => {
 
       expect(mockStream.write).not.toHaveBeenCalled();
     });
+    it('tracks backpressure when write returns false and clears it on drain', async () => {
+      await service.onModuleInit();
+      vi.mocked(mockStream.write).mockClear();
+      vi.mocked(mockStream.write).mockReturnValueOnce(false);
+
+      let drainHandler: (() => void) | undefined;
+      vi.mocked(mockStream.once).mockImplementation(
+        (event: string | symbol, listener: (...args: unknown[]) => void) => {
+          if (event === 'drain') {
+            drainHandler = listener as () => void;
+          }
+          return mockStream;
+        },
+      );
+
+      service.handleCsvAppend(
+        new ReportCsvAppendEvent(
+          '2026-12-10T00:00:05.250Z',
+          101,
+          'SHP-0001',
+          'SHP-001',
+          'Shopping da Bahia',
+          GeofenceTransitionType.ENTER,
+          5.25,
+          -12.983,
+          -38.46,
+        ),
+      );
+
+      expect(mockStream.once).toHaveBeenCalledWith(
+        'drain',
+        expect.any(Function),
+      );
+
+      drainHandler?.();
+
+      vi.mocked(mockStream.write).mockReturnValueOnce(false);
+      service.handleCsvAppend(
+        new ReportCsvAppendEvent(
+          '2026-12-10T00:00:10.000Z',
+          101,
+          'SHP-0001',
+          'SHP-001',
+          'Shopping da Bahia',
+          GeofenceTransitionType.EXIT,
+          4.75,
+          -12.95,
+          -38.4,
+        ),
+      );
+
+      expect(mockStream.once).toHaveBeenCalledTimes(2);
+    });
+
+    it('invalidates the stream when a WriteStream error event fires', async () => {
+      let errorHandler: ((error: Error) => void) | undefined;
+      vi.mocked(mockStream.on).mockImplementation(
+        (event: string | symbol, listener: (...args: unknown[]) => void) => {
+          if (event === 'error') {
+            errorHandler = listener as (error: Error) => void;
+          }
+          return mockStream;
+        },
+      );
+
+      await service.onModuleInit();
+      vi.mocked(mockStream.write).mockClear();
+
+      errorHandler?.(new Error('ENOSPC: no space left on device'));
+
+      expect(mockStream.destroy).toHaveBeenCalledTimes(1);
+
+      service.handleCsvAppend(
+        new ReportCsvAppendEvent(
+          '2026-12-10T00:00:05.250Z',
+          101,
+          'SHP-0001',
+          'SHP-001',
+          'Shopping da Bahia',
+          GeofenceTransitionType.ENTER,
+          5.25,
+          -12.983,
+          -38.46,
+        ),
+      );
+
+      expect(mockStream.write).not.toHaveBeenCalled();
+    });
   });
 
   describe('onModuleDestroy', () => {
@@ -132,6 +221,26 @@ describe('ReportCsvService', () => {
       await service.onModuleDestroy();
 
       expect(mockStream.end).toHaveBeenCalledTimes(1);
+    });
+
+    it('resolves cleanly when the WriteStream emits an error during close', async () => {
+      await service.onModuleInit();
+
+      let closeErrorHandler: ((error: Error) => void) | undefined;
+      vi.mocked(mockStream.once).mockImplementation(
+        (event: string | symbol, listener: (...args: unknown[]) => void) => {
+          if (event === 'error') {
+            closeErrorHandler = listener as (error: Error) => void;
+          }
+          return mockStream;
+        },
+      );
+      vi.mocked(mockStream.end).mockImplementation(() => {
+        closeErrorHandler?.(new Error('EIO: disk flush error'));
+        return mockStream;
+      });
+
+      await expect(service.onModuleDestroy()).resolves.toBeUndefined();
     });
 
     it('resolves immediately without hanging when stream is already destroyed', async () => {
